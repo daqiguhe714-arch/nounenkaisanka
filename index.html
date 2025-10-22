@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>出席確認</title>
+</head>
+<body>
+  <h2>出席確認フォーム</h2>
+
+  <label for="name">名前を選択：</label>
+  <select id="name">
+    <option value="">選択してください</option>
+    <option value="1 前川">1 前川</option>
+    <option value="2 大谷">2 大谷</option>
+    <option value="3 富山">3 富山</option>
+    <option value="4 梶井">4 梶井</option>
+    <option value="5 増原">5 増原</option>
+    <option value="6 肥塚">6 肥塚</option>
+    <option value="7 越智">7 越智</option>
+    <option value="8 吉原">8 吉原</option>
+    <option value="9 神吉">9 神吉</option>
+    <option value="10 村上">10 村上</option>
+    <option value="11 中山">11 中山</option>
+    <option value="12 田村">12 田村</option>
+    <option value="13 赤司">13 赤司</option>
+    <option value="14 鴻山">14 鴻山</option>
+    <option value="15 小川">15 小川</option>
+    <option value="16 中谷">16 中谷</option>
+    <option value="17 水口">17 水口</option>
+    <option value="18 白田">18 白田</option>
+    <option value="19 田頭">19 田頭</option>
+    <option value="20 田中">20 田中</option>
+    <option value="21 山本">21 山本</option>
+    <option value="22 内山">22 内山</option>
+    <option value="23 塚本">23 塚本</option>
+    <option value="24 野村">24 野村</option>
+  </select>
+
+  <button onclick="goResult()">出席画面へ</button>
+
+  <script>
+    function goResult() {
+      const name = document.getElementById("name").value;
+      if (name === "") {
+        alert("名前を選択してください。");
+        return;
+      }
+      // result.html にパラメータ付きで移動
+      location.href = `result.html?name=${encodeURIComponent(name)}`;
+    }
+  </script>
+</body>
+</html>

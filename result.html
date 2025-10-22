@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>出席確認結果</title>
+</head>
+<body>
+  <h2>出席確認</h2>
+  <p id="nameDisplay"></p>
+
+  <button id="submit">出席</button>
+  <button onclick="window.close()">終了</button>
+
+  <script>
+    // URLから名前を取得
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get("name");
+
+    if (!name) {
+      document.getElementById("nameDisplay").innerText = "エラー：名前が取得できませんでした。";
+    } else {
+      document.getElementById("nameDisplay").innerText = `あなた：${name}`;
+    }
+
+    // 出席ボタン
+    document.getElementById("submit").addEventListener("click", () => {
+      if (!name) return;
+
+      // localStorageに出席記録を追加
+      const list = JSON.parse(localStorage.getItem("attendanceList") || "[]");
+      if (!list.includes(name)) {
+        list.push(name);
+        localStorage.setItem("attendanceList", JSON.stringify(list));
+      }
+
+      alert("出席を記録しました。");
+      window.close();
+    });
+  </script>
+</body>
+</html>

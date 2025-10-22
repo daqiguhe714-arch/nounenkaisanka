@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>出席リスト（管理者用）</title>
+</head>
+<body>
+  <h1>参加済みメンバー</h1>
+  <ul id="list"></ul>
+
+  <button onclick="clearList()">リストをリセット</button>
+<script>
+  // 出席リストを取得
+  const ul = document.getElementById("list");
+
+  function updateList() {
+    const list = JSON.parse(localStorage.getItem("attendanceList") || "[]");
+    ul.innerHTML = "";
+    if (list.length === 0) {
+      ul.innerHTML = "<li>まだ出席者はいません。</li>";
+    } else {
+      list.forEach(name => {
+        const li = document.createElement("li");
+        li.textContent = name;
+        ul.appendChild(li);
+      });
+    }
+  }
+
+  // ページ読み込み時に1回表示
+  updateList();
+
+  // 5秒ごとに自動更新
+  setInterval(updateList, 5000);
+
+  // リセットボタン（管理者用）
+  function clearList() {
+    if (!confirm("本当に出席リストを消去しますか？")) return;
+    localStorage.removeItem("attendanceList");
+    updateList();
+  }
+</script>
+
+</body>
+</html>
